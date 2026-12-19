@@ -1,0 +1,28 @@
+[package]
+name = "claws-hub"
+version = "0.1.0"
+description = "Cross-platform hardware control suite for Claws Crossfire Air v1 (CompX HID)"
+authors = ["Claws Hub"]
+edition = "2021"
+
+[lib]
+name = "claws_hub_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+hidapi = "2.6"
+thiserror = "2"
+chrono = { version = "0.4", features = ["serde"] }
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.52"
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
+
